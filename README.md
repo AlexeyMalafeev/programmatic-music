@@ -2,6 +2,8 @@
 
 A Codex skill for composing original music in code and improving generators that sound predictable. It works with the host project's language, sound engine and musical style. The skill helps choose what a listener should remember, what should change and how to test the result.
 
+**[Listen to all six demos in your browser](https://alexeymalafeev.github.io/programmatic-music/)**
+
 ## Install a release
 
 Download **programmatic-music-0.1.0.zip** from [v0.1.0 — “First Movement”](https://github.com/AlexeyMalafeev/programmatic-music/releases/tag/v0.1.0). Extract it and place the `programmatic-music` folder in `~/.codex/skills/`, or in `$CODEX_HOME/skills/` if you use a custom location. Open a new Codex session and invoke `$programmatic-music`.
@@ -10,9 +12,9 @@ Download **programmatic-music-0.1.0.zip** from [v0.1.0 — “First Movement”]
 
 GitHub’s automatic source archives contain the whole repository, including the third example. To install from a checkout, follow [Use the skill](#use-the-skill).
 
-## Hear the tests
+## Compare the demos
 
-Open [the listening page](examples/listen/index.html) in a browser from a local checkout. The six recordings work offline. Start a track and switch between **A** and **B** at the same elapsed time. The seed is the number that selects a repeatable performance.
+Start a track and switch between **A** and **B** to hear two performances at the same point in the recording. The seed is the number that selects a repeatable performance.
 
 | Score | What to listen for | Seeds |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ Open [the listening page](examples/listen/index.html) in a browser from a local 
 | [Mind the Step!](examples/ragtime.py) | A rag for a silent comedy. The left hand gets a bigger role in B. The comic stop moves from about 0:34 to 0:23. | 17, 42 |
 | [Switchback](examples/switchback.py) | A 48-second arcade loop in 7/8. At 0:12 the two takes split into a fast exchange and a bass feature. They trade places at 0:24 and bring the theme back at 0:36. | 37, 96 |
 
-The examples synthesise the instruments in Python. The racing cue follows a supplied sequence of game states offline. Use the rendered WAV for sample-accurate looping. The compressed listening copies can have encoder padding.
+For offline playback of all six recordings, open `examples/listen/index.html` in a local checkout. The examples synthesise the instruments in Python. The racing cue follows a supplied sequence of game states offline. Use the rendered WAV for sample-accurate looping. The compressed listening copies can have encoder padding.
 
 ## Use the skill
 
