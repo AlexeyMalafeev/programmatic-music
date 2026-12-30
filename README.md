@@ -2,6 +2,14 @@
 
 A Codex skill for composing original music in code and improving generators that sound predictable. It works with the host project's language, sound engine and musical style. The skill helps choose what a listener should remember, what should change and how to test the result.
 
+## Install a release
+
+Download **programmatic-music-0.1.0.zip** from [v0.1.0 — “First Movement”](https://github.com/AlexeyMalafeev/programmatic-music/releases/tag/v0.1.0). Extract it and place the `programmatic-music` folder in `~/.codex/skills/`, or in `$CODEX_HOME/skills/` if you use a custom location. Open a new Codex session and invoke `$programmatic-music`.
+
+**programmatic-music-examples-0.1.0.zip** is a separate, optional download. Extract it anywhere outside the skills directory and open `index.html` inside the extracted folder. It includes two takes each of *Slipstream* and *Mind the Step!*, plus their Python generators in `source/`. Listening needs only a browser.
+
+GitHub’s automatic source archives contain the whole repository, including the third example. To install from a checkout, follow [Use the skill](#use-the-skill).
+
 ## Hear the tests
 
 Open [the listening page](examples/listen/index.html) in a browser from a local checkout. The six recordings work offline. Start a track and switch between **A** and **B** at the same elapsed time. The seed is the number that selects a repeatable performance.
@@ -16,7 +24,7 @@ The examples synthesise the instruments in Python. The racing cue follows a supp
 
 ## Use the skill
 
-Copy [skills/programmatic-music](skills/programmatic-music) into your Codex skills directory. On macOS or Linux, run this from a fresh checkout for a first installation.
+For installation from source, copy [skills/programmatic-music](skills/programmatic-music) into your Codex skills directory. On macOS or Linux, run this from a fresh checkout for a first installation.
 
 ```sh
 skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"

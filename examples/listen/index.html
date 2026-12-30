@@ -65,7 +65,7 @@ article{grid-template-columns:70px 1fr;gap:6px 14px;align-items:start;position:r
 <main>
 <header>
 <div class="eyebrow"><i></i>Programmatic Music</div>
-<h1>Three scores, six takes</h1>
+<h1>Hear the variations</h1>
 <p>Switch between A and B as the music plays. Each pair comes from the same code with a different seed.</p>
 </header>
 <div id="tracks"></div>
@@ -83,7 +83,7 @@ const scores = [
   {id:"switchback",name:"Switchback",style:"Arcade chiptune",colour:"#c3eb79",
    seeds:[37,96],detail:["7/8 · Platform game","7/8 · Platform game"],
    cues:[[[12,"Slalom"],[24,"Tunnel"],[36,"Theme returns"]],[[12,"Tunnel"],[24,"Slalom"],[36,"Theme returns"]]]}
-]
+].filter(score => score.seeds.every(seed => waves[score.id+"-"+seed]))
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("")
 function cover(id) {
