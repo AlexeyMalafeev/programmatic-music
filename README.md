@@ -1,0 +1,58 @@
+# Programmatic Music
+
+A Codex skill for composing original music in code and improving generators that sound predictable. It works with the host project's language, sound engine and musical style. The skill helps choose what a listener should remember, what should change and how to test the result.
+
+## Hear the tests
+
+Open [the listening page](examples/listen/index.html) in a browser from a local checkout. The six recordings work offline. Start a track and switch between **A** and **B** at the same elapsed time. The seed is the number that selects a repeatable performance.
+
+| Score | What to listen for | Seeds |
+| --- | --- | --- |
+| [Slipstream](examples/chase.py) | A racing cue in drum and bass. Compare the reply to the bass hook at 0:06, the change of harmony at 0:22 and the retreat into half time at 0:39. | 18, 27 |
+| [Mind the Step!](examples/ragtime.py) | A rag for a silent comedy. The left hand gets a bigger role in B. The comic stop moves from about 0:34 to 0:23. | 17, 42 |
+| [Switchback](examples/switchback.py) | A 48-second arcade loop in 7/8. At 0:12 the two takes split into a fast exchange and a bass feature. They trade places at 0:24 and bring the theme back at 0:36. | 37, 96 |
+
+The examples synthesise the instruments in Python. The racing cue follows a supplied sequence of game states offline. Use the rendered WAV for sample-accurate looping. The compressed listening copies can have encoder padding.
+
+## Use the skill
+
+Copy [skills/programmatic-music](skills/programmatic-music) into your Codex skills directory. On macOS or Linux, run this from a fresh checkout for a first installation.
+
+```sh
+skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$skills_dir"
+test ! -e "$skills_dir/programmatic-music" && cp -R skills/programmatic-music "$skills_dir/"
+```
+
+Open a new Codex session and try one of these prompts.
+
+> Use $programmatic-music to write a game score in Web Audio. Keep the bass groove recognisable as the player moves between exploration and danger. Show what happens if they turn back halfway through a transition.
+
+> Use $programmatic-music to find why the lead sounds repetitive even though the notes change. Preserve the tone, compare two versions with the same seed and include a quiet passage.
+
+> Use $programmatic-music to compose three original guitar and percussion cues for a short film. Give each a different sense of time and let one musical idea connect them.
+
+The instructions and [optional phrase checker](skills/programmatic-music/references/audit.md) are self-contained. The checker uses the Python standard library. It compares timing and melodic movement even if the key or pace changes. The checker's counts describe the score. A repeated hook can be intentional.
+
+## Reproduce the examples
+
+From the repository root with Python 3.10 or later, create an isolated environment and render the six takes.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r examples/requirements.txt
+python examples/render.py
+python -m unittest discover -s tests -v
+```
+
+The renderer writes WAV files and foreground phrase data to `build/` and runs the checker for each pair. On macOS, `python examples/render.py --previews` also rebuilds the listening copies and waveform data with `afconvert`. The tests cover the checker, musical decisions across 64 seeds per score, state changes, the piano rest and the loop boundary.
+
+Try a different route through the racing cue with positive even numbers of bars per state. Each generator accepts `--seed` and an output path without the file extension.
+
+```sh
+python examples/chase.py --seed 18 --route cruise:4,pursuit:8,overdrive:4,escape:4 --out build/short
+python skills/programmatic-music/scripts/phrase_audit.py build/chase-18.json build/short.json
+```
+
+Compare the same part and musical units across files. The chase exports two-bar bass phrases, the rag exports the upper melody and the arcade tune exports one bar of lead at a time. A different unit can reveal a shorter pattern hidden inside the first comparison.

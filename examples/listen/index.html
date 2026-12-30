@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programmatic Music · Listening tests</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#171819;--type:#f4f1e7;--dim:#b2b2af;--rule:#393a3a}
+body{margin:0;background:var(--paper);color:var(--type);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:970px;margin:auto;padding:42px 36px}
+.eyebrow,.style,time,.seed,footer{font:12px/1.5 ui-monospace,"SFMono-Regular",monospace}
+.eyebrow,.style{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.11em}
+.eyebrow i{height:13px;width:30px;background:linear-gradient(90deg,#ff805c 33%,#dcb9ff 33% 66%,#c3eb79 66%)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.05em;font-weight:560;margin:18px 0 12px}
+p{color:var(--dim)}
+header{margin-bottom:28px}
+article{border-top:1px solid var(--rule);display:grid;grid-template-columns:172px 1fr;align-items:center;column-gap:32px;padding:24px 0}
+.cover{width:100%;aspect-ratio:1;background:var(--ink);overflow:hidden}
+.cover svg{width:100%;display:block}
+.info{min-width:0}
+.style{color:var(--ink)}
+.title,.controls,.tags,.takes{display:flex;align-items:center}
+.title{justify-content:space-between;gap:10px;margin-top:4px}
+h2{font-size:clamp(24px,3.7vw,32px);letter-spacing:-.04em;line-height:1.15;font-weight:580}
+button{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:0}
+.takes{background:#27282a;padding:3px;border-radius:9px;flex-shrink:0}
+.takes button{font-size:14px;padding:6px 14px;border-radius:7px}
+.takes [aria-pressed=true]{background:var(--ink);color:#171819;font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--type);outline-offset:3px}
+.seed{color:var(--dim);margin-top:5px;letter-spacing:-.01em}
+.controls{gap:16px;margin:12px 0}
+.play{background:var(--ink);width:44px;height:44px;flex-shrink:0;border-radius:50%;display:grid;place-items:center}
+.play:before{content:'';width:0;height:0;border:solid transparent;border-left-color:var(--paper);border-width:9px 0 9px 14px;margin-left:3px}
+.play.playing:before{width:6px;height:16px;border:solid var(--paper);border-width:0 4px;margin:0}
+.wave{flex:1;min-width:0;position:relative;height:44px}
+canvas,input{position:absolute;inset:0;margin:0;width:100%;height:100%}
+input{opacity:0;cursor:pointer}
+.wave:focus-within{outline:1px solid var(--ink);outline-offset:2px}
+time{font-variant-numeric:tabular-nums;color:var(--dim)}
+.tags{gap:8px 20px;flex-wrap:wrap}
+.tags button{font-size:14px;text-align:left;color:#dad9d4;min-height:28px}
+.tags time{margin-right:7px;color:var(--ink)}
+.tags button:hover{text-decoration:underline}
+footer{border-top:1px solid var(--rule);padding:20px 0;color:var(--dim)}
+@media(max-width:700px){
+main{padding:24px 18px}
+article{grid-template-columns:70px 1fr;gap:6px 14px;align-items:start;position:relative;padding:20px 0}
+.info{display:contents}
+.cover{grid-row:1/4;grid-column:1}
+.style,.title,.seed{grid-column:2}
+.title{margin:0;display:block}
+.seed{margin:0}
+.takes{position:absolute;top:103px;right:0}
+.takes button{padding:7px 11px}
+.controls,.tags{grid-column:1/-1}
+.controls{margin:6px 0 0;gap:10px;padding-right:78px}
+.wave{margin-right:0}
+.controls time{display:none}
+.style{font-size:10px;letter-spacing:.065em}
+.tags{gap:3px 15px}
+}
+@media(max-width:410px){.seed{font-size:10px}.tags button{font-size:13px}h2{font-size:22px}}
+</style>
+<main>
+<header>
+<div class="eyebrow"><i></i>Programmatic Music</div>
+<h1>Three scores, six takes</h1>
+<p>Switch between A and B as the music plays. Each pair comes from the same code with a different seed.</p>
+</header>
+<div id="tracks"></div>
+<footer>Choose a timestamp to hear a musical change. All instruments and drums are synthesised in code.</footer>
+</main>
+<script src="waves.js"></script>
+<script>
+const scores = [
+  {id:"chase",name:"Slipstream",style:"Drum and bass",colour:"#ff805c",
+   seeds:[18,27],detail:["174 BPM · Racing game","174 BPM · Racing game"],
+   cues:[[[5.52,"Pursuit"],[12.40,"Drum break"],[22.07,"Overdrive"],[38.62,"Escape"]]]},
+  {id:"ragtime",name:"Mind the Step!",style:"Ragtime piano",colour:"#dcb9ff",
+   seeds:[17,42],detail:["C major · Silent comedy","E flat major · Silent comedy"],
+   cues:[[[2.92,"Theme"],[31.9,"Comic stop"],[44.93,"Last gag"]],[[3.09,"Theme"],[21.8,"Comic stop"],[47.05,"Last gag"]]]},
+  {id:"switchback",name:"Switchback",style:"Arcade chiptune",colour:"#c3eb79",
+   seeds:[37,96],detail:["7/8 · Platform game","7/8 · Platform game"],
+   cues:[[[12,"Slalom"],[24,"Tunnel"],[36,"Theme returns"]],[[12,"Tunnel"],[24,"Slalom"],[36,"Theme returns"]]]}
+]
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("")
+function cover(id) {
+  const art={
+    chase:repeat(22,i=>`<path d="M-5 ${-88+12*i} L${115-2*i} ${20+i*5} L210 ${-20+13*i}" fill="none" stroke="#171819" stroke-width="${1+i*.29}"/>`),
+    ragtime:repeat(6,i=>`<g transform="translate(${(i%2)*45} ${i*42-24}) rotate(-10 90 15)">${repeat(7,j=>`<path d="M${j*39-74} 0h36v36a36 36 0 0 1-36-36" />`)}</g>`),
+    switchback:repeat(9,i=>`<path d="M-30 ${50+14*i}h46v-26h30v-26h30v-26h30v26h30v26h30v26h55" fill="none" stroke="#171819" stroke-width="7"/>`)
+  }
+  return `<svg viewBox="0 0 192 192" aria-hidden="true" fill="#171819">${art[id]}</svg>`
+}
+let active
+for(const [i,s] of scores.entries()){
+  const card=document.createElement("article")
+  card.style.setProperty("--ink",s.colour)
+  card.innerHTML=`<div class="cover">${cover(s.id)}</div>
+   <div class="info"><div class="style">0${i+1} &nbsp; ${s.style}</div>
+   <div class="title"><h2>${s.name}</h2><div class="takes"><button>A</button><button>B</button></div></div>
+   <div class="seed"></div>
+   <div class="controls"><button class="play"></button><div class="wave"><canvas></canvas>
+   <input type="range" min="0" step="0.01" value="0" aria-label="Seek in ${s.name}"></div><time></time></div>
+   <div class="tags"></div><audio preload="metadata"></audio></div>`
+  document.querySelector('#tracks').append(card)
+  const $=q=>card.querySelector(q), audio=$('audio'), play=$('.play'), seek=$('input'), canvas=$('canvas')
+  const buttons=Array.from(card.querySelectorAll('.takes button'))
+  let selected=0,wave
+  function update(){
+    const length=wave.duration, t=audio.currentTime
+    seek.value=t
+    seek.setAttribute("aria-valuetext",fmt(t)+" of "+fmt(length))
+    $('.controls time').textContent=fmt(t)+" / "+fmt(length)
+    const ctx=canvas.getContext('2d'), w=canvas.width, h=canvas.height, dx=w/wave.peaks.length
+    ctx.clearRect(0,0,w,h)
+    wave.peaks.forEach((v,j)=>{
+      const y=Math.max(2,v*h/101)
+      ctx.fillStyle=j*dx<=w*t/length?s.colour:"#797a78"
+      ctx.fillRect(j*dx,(h-y)/2,dx*.69,y)
+    })
+    ctx.fillStyle=s.colour
+    ctx.fillRect(w*t/length,0,3,h)
+    play.classList.toggle("playing",!audio.paused)
+    play.setAttribute("aria-label",(audio.paused?"Play ":"Pause ")+s.name)
+  }
+  function start(){
+    if(active && active!==audio)active.pause()
+    active=audio
+    audio.play().catch(e=>{if(e.name!=="AbortError")$('.seed').textContent="Cannot play this recording. Check the audio file."})
+  }
+  function choose(n){
+    const playing=!audio.paused, pos=audio.currentTime
+    selected=n
+    const base=s.id+"-"+s.seeds[n]
+    wave=waves[base]
+    audio.src=base+".m4a"
+    audio.currentTime=pos<wave.duration?pos:0
+    seek.max=wave.duration
+    $('.seed').textContent=s.detail[n]+" · Seed "+s.seeds[n]
+    buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(n===j)))
+    $('.tags').replaceChildren()
+    for(const [t,desc] of s.cues[n]||s.cues[0]){
+      const b=document.createElement("button")
+      b.innerHTML=`<time>${fmt(t)}</time>${desc}`
+      b.onclick=()=>{audio.currentTime=t;start()}
+      $('.tags').append(b)
+    }
+    update()
+    if(playing)start()
+  }
+  buttons.forEach((button,n)=>{
+    button.setAttribute("aria-label",s.name+" take "+button.textContent)
+    button.onclick=()=>{if(n!==selected)choose(n)}
+  })
+  canvas.width=1200; canvas.height=100
+  play.onclick=()=>audio.paused?start():audio.pause()
+  seek.oninput=()=>{audio.currentTime=Number(seek.value);update()}
+  for(const event of ["play","pause","timeupdate","loadedmetadata","ended"])audio.addEventListener(event,update)
+  choose(0)
+}
+</script>
+</html>

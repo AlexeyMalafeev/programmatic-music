@@ -1,0 +1,4 @@
+interface:
+  display_name: "Programmatic Music"
+  short_description: "Compose varied, coherent music in code for apps and games"
+  default_prompt: "Use $programmatic-music to write an original score in code with distinct variations and a recognisable theme."
