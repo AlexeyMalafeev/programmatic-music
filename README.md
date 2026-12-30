@@ -64,3 +64,9 @@ python skills/programmatic-music/scripts/phrase_audit.py build/chase-18.json bui
 ```
 
 Compare the same part and musical units across files. The chase exports two-bar bass phrases, the rag exports the upper melody and the arcade tune exports one bar of lead at a time. A different unit can reveal a shorter pattern hidden inside the first comparison.
+
+## Licence
+
+The [MIT licence](LICENSE) covers this repository, including the skill instructions, code, documentation, example scores and recordings. You can use, modify and share them in personal or commercial projects. Include the copyright and permission notice when redistributing copies or substantial portions. Both release downloads include the notice.
+
+You can use the skill to create your own music without adopting the MIT licence for your project.

@@ -1,5 +1,6 @@
 ---
 name: programmatic-music
+license: MIT
 metadata:
   version: "0.1.0"
 description: Compose, implement, test or refine original music generated in code. Use for procedural scores, generative composition, adaptive game music, algorithmic MIDI, synthesised soundtracks, and requests to make a music generator less predictable or give its tracks distinct identities.

@@ -18,9 +18,9 @@ def package(dest):
     install = dest / f'programmatic-music-{version}.zip'
     collection = dest / f'programmatic-music-examples-{version}.zip'
 
-    # Only skill instructions, interface metadata, references and helpers belong here.
+    # Keep recordings and demo dependencies out of the installation.
     with ZipFile(install, 'w', ZIP_DEFLATED) as archive:
-        for pattern in ('SKILL.md', 'agents/openai.yaml', 'references/*.md', 'scripts/*.py'):
+        for pattern in ('LICENSE', 'SKILL.md', 'agents/openai.yaml', 'references/*.md', 'scripts/*.py'):
             for path in sorted(SKILL.glob(pattern)):
                 archive.write(path, path.relative_to(SKILL.parent))
 
@@ -28,6 +28,7 @@ def package(dest):
     selected = {}
     folder = 'programmatic-music-examples'
     with ZipFile(collection, 'w', ZIP_DEFLATED) as archive:
+        archive.write(ROOT / 'LICENSE', f'{folder}/LICENSE')
         archive.write(PLAYER / 'index.html', f'{folder}/index.html')
         archive.write(EXAMPLES / 'requirements.txt', f'{folder}/source/requirements.txt')
         for cue, seeds in FEATURED.items():
