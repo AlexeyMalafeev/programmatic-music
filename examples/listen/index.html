@@ -10,7 +10,8 @@ body{margin:0;background:var(--paper);color:var(--type);font:16px/1.5 -apple-sys
 main{max-width:970px;margin:auto;padding:42px 36px}
 .eyebrow,.style,time,.seed,footer{font:12px/1.5 ui-monospace,"SFMono-Regular",monospace}
 .eyebrow,.style{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.11em}
-.eyebrow i{height:13px;width:30px;background:linear-gradient(90deg,#ff805c 33%,#dcb9ff 33% 66%,#c3eb79 66%)}
+.eyebrow i{display:flex;height:13px}
+.eyebrow i span{width:10px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.05em;font-weight:560;margin:18px 0 12px}
 p{color:var(--dim)}
@@ -82,7 +83,15 @@ const scores = [
    cues:[[[2.92,"Theme"],[31.9,"Comic stop"],[44.93,"Last gag"]],[[3.09,"Theme"],[21.8,"Comic stop"],[47.05,"Last gag"]]]},
   {id:"switchback",name:"Switchback",style:"Arcade chiptune",colour:"#c3eb79",
    seeds:[37,96],detail:["4/4 · 160 BPM · Platform game","4/4 · 160 BPM · Platform game"],
-   cues:[[[12,"Slalom"],[24,"Tunnel"],[36,"Theme returns"]],[[12,"Tunnel"],[24,"Slalom"],[36,"Theme returns"]]]}
+   cues:[[[12,"Slalom"],[24,"Tunnel"],[36,"Theme returns"]],[[12,"Tunnel"],[24,"Slalom"],[36,"Theme returns"]]]},
+  {id:"pocket",name:"Pocket Change",style:"Funk",colour:"#ffca62",
+   seeds:[82,41],detail:["100 BPM · Brass","100 BPM · Clavinet"],
+   cues:[[[9.6,"Brass riff"],[19.2,"Bridge"],[28.8,"Bass break"],[48,"Band returns"]],
+         [[9.6,"Clavinet riff"],[19.2,"Bass break"],[28.8,"Bridge"],[48,"Band returns"]]]},
+  {id:"lantern",name:"Lantern Tide",style:"Chamber music",colour:"#79d9e5",
+   seeds:[25,34],detail:["6/8 · Flute and harp","6/8 · Clarinet and harp"],
+   cues:[[[8,"Flute theme"],[24,"Rising flute"],[40,"Theme returns"],[48,"Coda"]],
+         [[8,"Clarinet theme"],[24,"Harp solo"],[40,"Theme returns"],[48,"Coda"]]]}
 ].filter(score => score.seeds.every(seed => waves[score.id+"-"+seed]))
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("")
@@ -90,13 +99,22 @@ function cover(id) {
   const art={
     chase:repeat(22,i=>`<path d="M-5 ${-88+12*i} L${115-2*i} ${20+i*5} L210 ${-20+13*i}" fill="none" stroke="#171819" stroke-width="${1+i*.29}"/>`),
     ragtime:repeat(6,i=>`<g transform="translate(${(i%2)*45} ${i*42-24}) rotate(-10 90 15)">${repeat(7,j=>`<path d="M${j*39-74} 0h36v36a36 36 0 0 1-36-36" />`)}</g>`),
-    switchback:repeat(9,i=>`<path d="M-30 ${50+14*i}h46v-26h30v-26h30v-26h30v26h30v26h30v26h55" fill="none" stroke="#171819" stroke-width="7"/>`)
+    switchback:repeat(9,i=>`<path d="M-30 ${50+14*i}h46v-26h30v-26h30v-26h30v26h30v26h30v26h55" fill="none" stroke="#171819" stroke-width="7"/>`),
+    pocket:`<g transform="rotate(-32 96 96)">`+
+      repeat(8,i=>`<ellipse cx="96" cy="${42+i*16}" rx="68" ry="27" fill="var(--ink)" stroke="#171819" stroke-width="8"/>`)+
+      `<ellipse cx="96" cy="154" rx="45" ry="13"/></g>`,
+    lantern:`<circle cx="96" cy="61" r="44"/>`+
+      repeat(9,i=>`<path d="M-30 ${95+i*12}q30 -16 60 0t60 0t60 0t60 0v120h-240z" fill="var(--ink)" stroke="#171819" stroke-width="${3+i*.8}"/>`)
   }
   return `<svg viewBox="0 0 192 192" aria-hidden="true" fill="#171819">${art[id]}</svg>`
 }
 let active
 for(const [i,s] of scores.entries()){
   const card=document.createElement("article")
+  const swatch=document.createElement("span")
+  swatch.style.background=s.colour
+  document.querySelector(".eyebrow i").append(swatch)
+  card.id=s.id
   card.style.setProperty("--ink",s.colour)
   card.innerHTML=`<div class="cover">${cover(s.id)}</div>
    <div class="info"><div class="style">0${i+1} &nbsp; ${s.style}</div>

@@ -2,7 +2,7 @@
 
 A Codex skill for composing original music in code and improving generators that sound predictable. It works with the host project's language, sound engine and musical style. The skill helps choose what a listener should remember, what should change and how to test the result.
 
-**[Listen to all six demos in your browser](https://alexeymalafeev.github.io/programmatic-music/)**
+**[Listen to all ten recordings in your browser](https://alexeymalafeev.github.io/programmatic-music/)**
 
 ## Install a release
 
@@ -10,7 +10,7 @@ Download **programmatic-music-0.1.0.zip** from [v0.1.0 — “First Movement”]
 
 **programmatic-music-examples-0.1.0.zip** is a separate, optional download. Extract it anywhere outside the skills directory and open `index.html` inside the extracted folder. It includes two takes each of *Slipstream* and *Mind the Step!*, plus their Python generators in `source/`. Listening needs only a browser.
 
-GitHub’s automatic source archives contain the whole repository, including the third example. To install from a checkout, follow [Use the skill](#use-the-skill).
+The current [source on main](https://github.com/AlexeyMalafeev/programmatic-music/tree/main) includes all five scores and the 0.2.0 skill with its [rhythm guide and Switchback case study](skills/programmatic-music/references/rhythm.md). To use this version, follow [Use the skill](#use-the-skill).
 
 ## Compare the demos
 
@@ -21,8 +21,10 @@ Start a track and switch between **A** and **B** to hear two performances at the
 | [Slipstream](examples/chase.py) | A racing cue in drum and bass. Compare the reply to the bass hook at 0:06, the change of harmony at 0:22 and the retreat into half time at 0:39. | 18, 27 |
 | [Mind the Step!](examples/ragtime.py) | A rag for a silent comedy. The left hand gets a bigger role in B. The comic stop moves from about 0:34 to 0:23. | 17, 42 |
 | [Switchback](examples/switchback.py) | A 48-second arcade loop in 4/4 at 160 BPM. Listen for the snare on beats two and four throughout. At 0:12 the two takes split into a fast exchange and a bass feature. They trade places at 0:24 and bring the theme back at 0:36. | 37, 96 |
+| [Pocket Change](examples/pocket.py) | Funk at 100 BPM. A opens with brass answers and B with a clavinet riff. Try [the bass break](https://alexeymalafeev.github.io/programmatic-music/#pocket) at 0:19 in B and 0:28 in A. Listen for the snare turning into a rim click on the same beats. | 82, 41 |
+| [Lantern Tide](examples/lantern.py) | A chamber piece in 6/8. Follow [the two low harp notes in each bar](https://alexeymalafeev.github.io/programmatic-music/#lantern). At 0:24 the plucked cello takes over the pulse under a rising flute line in A and a harp solo in B. | 25, 34 |
 
-For offline playback of all six recordings, open `examples/listen/index.html` in a local checkout. The examples synthesise the instruments in Python. The racing cue follows a supplied sequence of game states offline. Use the rendered WAV for sample-accurate looping. The compressed listening copies can have encoder padding.
+For offline playback of all ten recordings, open `examples/listen/index.html` in a local checkout. The examples synthesise the instruments in Python. The racing cue follows a supplied sequence of game states offline. Use the rendered WAV for sample-accurate looping. The compressed listening copies can have encoder padding.
 
 ## Use the skill
 
@@ -46,7 +48,7 @@ The instructions and [optional phrase checker](skills/programmatic-music/referen
 
 ## Reproduce the examples
 
-From the repository root with Python 3.10 or later, create an isolated environment and render the six takes.
+From the repository root with Python 3.10 or later, create an isolated environment and render all ten takes.
 
 ```sh
 python3 -m venv .venv
@@ -56,7 +58,7 @@ python examples/render.py
 python -m unittest discover -s tests -v
 ```
 
-The renderer writes WAV files and foreground phrase data to `build/` and runs the checker for each pair. On macOS, `python examples/render.py --previews` also rebuilds the listening copies and waveform data with `afconvert`. The tests cover the checker, musical decisions across 64 seeds per score, state changes, the piano rest, drum timing and the loop boundary.
+The renderer writes WAV files and foreground phrase data to `build/` and runs the checker for each pair. On macOS, `python examples/render.py --previews` also rebuilds the listening copies and waveform data with `afconvert`. To refresh only the two newest scores, run `python examples/render.py --previews --only pocket lantern`. The tests cover the checker, musical decisions across 64 seeds per score, state changes, the piano rest, drum timing and the loop boundary.
 
 Try a different route through the racing cue with positive even numbers of bars per state. Each generator accepts `--seed` and an output path without the file extension.
 
@@ -65,7 +67,7 @@ python examples/chase.py --seed 18 --route cruise:4,pursuit:8,overdrive:4,escape
 python skills/programmatic-music/scripts/phrase_audit.py build/chase-18.json build/short.json
 ```
 
-Compare the same part and musical units across files. The chase exports two-bar bass phrases, the rag exports the upper melody and the arcade tune exports one bar of lead at a time. A different unit can reveal a shorter pattern hidden inside the first comparison.
+Compare the same part and musical units across files. *Slipstream* exports two-bar bass phrases, *Pocket Change* exports one bar of bass at a time and *Mind the Step!* exports the upper melody. *Switchback* and *Lantern Tide* export one bar of lead at a time. A different unit can reveal a shorter pattern hidden inside the first comparison.
 
 ## Licence
 

@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills/programmatic-music/scripts'))
 sys.path.insert(0, str(ROOT / 'examples'))
 import chase
+import lantern
 import phrase_audit
+import pocket
 import ragtime
 import switchback
 
@@ -22,7 +24,9 @@ class ScoreTests(unittest.TestCase):
         # Compare the actual scored parts after removing uniform tempo and key changes.
         for make in (lambda s: chase.audit(chase.plan(s)),
                      lambda s: ragtime.Rag(s).write().audit,
-                     lambda s: [part for _, part in switchback.plan(s)]):
+                     lambda s: [part for _, part in switchback.plan(s)],
+                     lambda s: pocket.audit(pocket.plan(s)),
+                     lambda s: lantern.audit(lantern.plan(s))):
             signatures = set()
             for seed in range(64):
                 stream = make(seed)
@@ -59,6 +63,46 @@ class ScoreTests(unittest.TestCase):
             self.assertGreater(gap, 1.5)
             self.assertTrue(duration/3 < start < duration * .8)
             self.assertTrue(all(21 <= note <= 108 for _, note, _, _ in attacks))
+
+    def test_funk_backbeat_survives_break(self):
+        for seed, lead, start in ((82, 'brass', 12), (41, 'clav', 8)):
+            score = pocket.plan(seed)
+            self.assertEqual([i for i, b in enumerate(score) if b.section == 'Break'],
+                             list(range(start, start + 4)))
+            self.assertEqual(score[4].lead, lead)
+            self.assertEqual(score[4].melody, score[20].melody)
+            self.assertEqual(score[0].bass, score[start].bass)
+            mix = pocket.render(seed, score)
+            self.assertEqual(mix.shape, (60 * pocket.SR, 2))
+            self.assertTrue(0.2 < abs(mix).max() < 1)
+            kit = pocket.kit(np.random.default_rng(seed))
+            # The rim replaces the snare on two and four, still 9 ms behind the beat.
+            mono = mix.mean(axis=1)
+            for i, bar in enumerate(score):
+                hit = kit['rim' if bar.section == 'Break' else 'snare'][:round(.03 * pocket.SR)]
+                for beat in (1, 3):
+                    at = round(((i * 4 + beat) * .6 + .009) * pocket.SR)
+                    self.assertGreater(mono[at:at + len(hit)] @ hit / (hit @ hit), .15)
+
+    def test_chamber_pulse_handover(self):
+        for seed, wind, solo in ((25, 'flute', 'flute'), (34, 'clarinet', 'harp')):
+            score = lantern.plan(seed)
+            self.assertEqual([b.solo for b in score[4:24:8]], [wind, solo, 'flute'])
+            self.assertEqual([b.pulse for b in score], ['harp'] * 12 + ['pizz'] * 8 + ['harp'] * 8)
+            mix = lantern.render(seed, score)
+            self.assertEqual(mix.shape, (58 * lantern.SR, 2))
+            self.assertTrue(0.2 < abs(mix).max() < 1)
+            # Two sways per bar, a second apart. Check the pitch of each low pluck
+            # through both handovers. The last bar has just the final downbeat.
+            mono = mix.mean(axis=1)
+            t = np.arange(lantern.SR // 5) / lantern.SR
+            for beat in range(55):
+                bar = score[beat // 2]
+                note = lantern.CHORDS[bar.chord][beat % 2]
+                hz = 440 * 2 ** ((note - 69) / 12)
+                at = beat * lantern.SR
+                strength = abs(mono[at:at + len(t)] @ np.exp(2j * np.pi * hz * t)) / len(t)
+                self.assertGreater(strength, .025, f'Seed {seed}, beat {beat + 1}')
 
     def test_arcade_loop(self):
         for seed in (37, 96):
