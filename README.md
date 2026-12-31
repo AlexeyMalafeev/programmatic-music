@@ -4,13 +4,13 @@ A Codex skill for composing original music in code and improving generators that
 
 **[Listen to all ten recordings in your browser](https://alexeymalafeev.github.io/programmatic-music/)**
 
-## Install a release
+## Install [v0.2.0 — “Hold the Groove”](https://github.com/AlexeyMalafeev/programmatic-music/releases/tag/v0.2.0)
 
-Download **programmatic-music-0.1.0.zip** from [v0.1.0 — “First Movement”](https://github.com/AlexeyMalafeev/programmatic-music/releases/tag/v0.1.0). Extract it and place the `programmatic-music` folder in `~/.codex/skills/`, or in `$CODEX_HOME/skills/` if you use a custom location. Open a new Codex session and invoke `$programmatic-music`.
+Download **[programmatic-music-0.2.0.zip](https://github.com/AlexeyMalafeev/programmatic-music/releases/download/v0.2.0/programmatic-music-0.2.0.zip)**. Extract the `programmatic-music` folder into `~/.codex/skills/`, or into `$CODEX_HOME/skills/` if you use a custom location. Open a new Codex session and invoke `$programmatic-music`. The skill includes the [rhythm guide and Switchback case study](skills/programmatic-music/references/rhythm.md). It contains no recordings.
 
-**programmatic-music-examples-0.1.0.zip** is a separate, optional download. Extract it anywhere outside the skills directory and open `index.html` inside the extracted folder. It includes two takes each of *Slipstream* and *Mind the Step!*, plus their Python generators in `source/`. Listening needs only a browser.
+**[programmatic-music-examples-0.2.0.zip](https://github.com/AlexeyMalafeev/programmatic-music/releases/download/v0.2.0/programmatic-music-examples-0.2.0.zip)** is an optional offline collection. Extract it outside the skills directory and open `index.html` in a browser. It includes two takes each of *Slipstream* and *Mind the Step!*, plus their Python generators in `source/`.
 
-The current [source on main](https://github.com/AlexeyMalafeev/programmatic-music/tree/main) includes all five scores and the 0.2.0 skill with its [rhythm guide and Switchback case study](skills/programmatic-music/references/rhythm.md). To use this version, follow [Use the skill](#use-the-skill).
+GitHub’s source archives include all five scores and ten recordings. For installation from a checkout, see [Use the skill](#use-the-skill).
 
 ## Compare the demos
 
