@@ -2,8 +2,8 @@
 name: programmatic-music
 license: MIT
 metadata:
-  version: "0.1.0"
-description: Compose, implement, test or refine original music generated in code. Use for procedural scores, generative composition, adaptive game music, algorithmic MIDI, synthesised soundtracks, and requests to make a music generator less predictable or give its tracks distinct identities.
+  version: "0.2.0"
+description: Compose, implement, test or refine original music generated in code. Use for procedural scores, generative composition, adaptive game music, algorithmic MIDI, synthesised soundtracks, and requests to fix an unsteady groove, vary repetitive phrases or give tracks distinct identities.
 ---
 
 # Programmatic music
@@ -15,6 +15,12 @@ Write the music in the user's medium. Keep the composition editable. In an exist
 - Translate the brief into a musical action a listener could recognise, such as a bass that interrupts the singer, a pulse that fractures under pressure, or a texture that gradually shifts from scratches to pitched sound. Decide what stays recognisable and what can change.
 - For different tracks or worlds, choose contrasting **rules** for the clock, the relationships between parts and the overall form. Try describing each without instruments, adjectives or tempo. If the descriptions still match, change how the parts behave. A new patch, key or seed alone rarely gives a second piece its own identity.
 - For related variations, choose a family of gestures once per piece. Give the player a reason to remember one before transforming it. A hook, groove, bass pattern, recurring silence or sound colour can provide continuity. Keep useful repetition, including a strict loop or ostinato when it serves play.
+
+## Decide what keeps time
+
+Decide whether the music should invite a steady tap, deliberately change its pulse or float in free time. For a groove, name what the listener can follow. Keep that cue audible when other parts become adventurous, or let another voice take it over. Plan which accents survive each transition and which change together.
+
+For music with a beat or a rhythm that feels wrong, use [Rhythm and groove](references/rhythm.md). Check whether you can follow the intended pulse in the full mix through a busy passage, a sparse one, transitions and any loop join. An accurate clock alone cannot tell you this.
 
 ## Write at more than one timescale
 
