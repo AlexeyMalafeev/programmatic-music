@@ -68,6 +68,17 @@ class ScoreTests(unittest.TestCase):
             mix = switchback.render(seed, score)
             self.assertEqual(mix.shape, (48 * switchback.SR, 2))
             self.assertTrue(0.2 < abs(mix).max() < 1)
+            # Match the first 30 ms of each drum against the mix on all 128 beats.
+            # Round absolute times since a beat lasts 16,537.5 samples at 44.1 kHz.
+            mono = mix.mean(axis=1)
+            kit = switchback.drums(seed)
+            for beat in range(128):
+                start = round(beat * switchback.SR * 60 / 160)
+                instrument = 'snare' if beat % 2 else 'kick'
+                hit = kit[instrument][:round(.03 * switchback.SR)]
+                gain = (mono[start:start + len(hit)] @ hit) / (hit @ hit)
+                self.assertGreater(gain, .2, f'Seed {seed}, beat {beat + 1}, {instrument}')
+
             step = abs(mix[-1] - mix[0]).max()
             self.assertLess(step, np.quantile(abs(np.diff(mix, axis=0)), .9))
 

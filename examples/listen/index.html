@@ -81,7 +81,7 @@ const scores = [
    seeds:[17,42],detail:["C major · Silent comedy","E flat major · Silent comedy"],
    cues:[[[2.92,"Theme"],[31.9,"Comic stop"],[44.93,"Last gag"]],[[3.09,"Theme"],[21.8,"Comic stop"],[47.05,"Last gag"]]]},
   {id:"switchback",name:"Switchback",style:"Arcade chiptune",colour:"#c3eb79",
-   seeds:[37,96],detail:["7/8 · Platform game","7/8 · Platform game"],
+   seeds:[37,96],detail:["4/4 · 160 BPM · Platform game","4/4 · 160 BPM · Platform game"],
    cues:[[[12,"Slalom"],[24,"Tunnel"],[36,"Theme returns"]],[[12,"Tunnel"],[24,"Slalom"],[36,"Theme returns"]]]}
 ].filter(score => score.seeds.every(seed => waves[score.id+"-"+seed]))
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")

@@ -20,7 +20,7 @@ Start a track and switch between **A** and **B** to hear two performances at the
 | --- | --- | --- |
 | [Slipstream](examples/chase.py) | A racing cue in drum and bass. Compare the reply to the bass hook at 0:06, the change of harmony at 0:22 and the retreat into half time at 0:39. | 18, 27 |
 | [Mind the Step!](examples/ragtime.py) | A rag for a silent comedy. The left hand gets a bigger role in B. The comic stop moves from about 0:34 to 0:23. | 17, 42 |
-| [Switchback](examples/switchback.py) | A 48-second arcade loop in 7/8. At 0:12 the two takes split into a fast exchange and a bass feature. They trade places at 0:24 and bring the theme back at 0:36. | 37, 96 |
+| [Switchback](examples/switchback.py) | A 48-second arcade loop in 4/4 at 160 BPM. Listen for the snare on beats two and four throughout. At 0:12 the two takes split into a fast exchange and a bass feature. They trade places at 0:24 and bring the theme back at 0:36. | 37, 96 |
 
 For offline playback of all six recordings, open `examples/listen/index.html` in a local checkout. The examples synthesise the instruments in Python. The racing cue follows a supplied sequence of game states offline. Use the rendered WAV for sample-accurate looping. The compressed listening copies can have encoder padding.
 
@@ -56,7 +56,7 @@ python examples/render.py
 python -m unittest discover -s tests -v
 ```
 
-The renderer writes WAV files and foreground phrase data to `build/` and runs the checker for each pair. On macOS, `python examples/render.py --previews` also rebuilds the listening copies and waveform data with `afconvert`. The tests cover the checker, musical decisions across 64 seeds per score, state changes, the piano rest and the loop boundary.
+The renderer writes WAV files and foreground phrase data to `build/` and runs the checker for each pair. On macOS, `python examples/render.py --previews` also rebuilds the listening copies and waveform data with `afconvert`. The tests cover the checker, musical decisions across 64 seeds per score, state changes, the piano rest, drum timing and the loop boundary.
 
 Try a different route through the racing cue with positive even numbers of bars per state. Each generator accepts `--seed` and an output path without the file extension.
 
